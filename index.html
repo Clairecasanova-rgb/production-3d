@@ -652,6 +652,17 @@ dl.points dd a { color: inherit; text-decoration: underline; text-decoration-thi
     const modele = visio.querySelector(".vue-modele"), rti = visio.querySelector(".vue-rti");
     const attente = visio.querySelector(".attente"), legende = visio.querySelector("figcaption");
     let lance = false;
+
+    function montrerRti() {
+      let perdu = false;
+      try {
+        const c = rti.contentDocument && rti.contentDocument.querySelector("#openlime canvas");
+        const gl = c && (c.getContext("webgl2") || c.getContext("webgl"));
+        perdu = !!rti.src && (!c || !gl || gl.isContextLost());
+      } catch (e) { perdu = false; }
+      if (!rti.src) rti.src = visio.dataset.rti;
+      else if (perdu) { try { rti.contentWindow.location.reload(); } catch (e) { rti.src = visio.dataset.rti; } }
+    }
     function lancer() {
       if (lance) return; lance = true;
       const script = document.createElement("script");
@@ -685,7 +696,7 @@ dl.points dd a { color: inherit; text-decoration: underline; text-decoration-thi
     visio.querySelectorAll(".bascule button").forEach(function (bouton) {
       bouton.addEventListener("click", function () {
         const versRti = bouton.dataset.vue === "rti";
-        if (versRti && !rti.src) rti.src = visio.dataset.rti;
+        if (versRti) montrerRti();
         rti.hidden = !versRti; modele.hidden = versRti;
         attente.style.visibility = versRti ? "hidden" : "";
         legende.textContent = versRti ? "Faire glisser pour éclairer." : "Faire glisser pour tourner.";

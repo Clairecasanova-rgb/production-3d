@@ -28,6 +28,20 @@ var ui = new OpenLIME.UIBasic(lime, { skin: BASE + "skin.svg", showLightDirectio
 ui.actions.light.active = true;
 ui.actions.layers.display = false;
 lime.camera.maxFixedZoom = 1;
+(function () {
+  var toile = document.querySelector("#openlime canvas");
+  if (!toile) return;
+  var gl = (lime.canvas && lime.canvas.gl) || toile.getContext("webgl2") || toile.getContext("webgl");
+  var dernierReload = 0;
+  toile.addEventListener("webglcontextlost", function (e) {
+    e.preventDefault();
+    var t = Date.now();
+    if (t - dernierReload < 4000) return;
+    dernierReload = t;
+    setTimeout(function () { try { if (!gl || gl.isContextLost()) location.reload(); } catch (err) { location.reload(); } }, 1200);
+  }, false);
+  toile.addEventListener("webglcontextrestored", function () { location.reload(); }, false);
+})();
 </script>
 </body>
 </html>
