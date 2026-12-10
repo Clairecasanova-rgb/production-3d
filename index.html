@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claire Casanova - Productions numériques et créatives</title>
+<meta name="description" content="Productions numériques et créatives, déjà réalisées ou en cours de réalisation, dans une optique d'étude et de valorisation du territoire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<style>:root {
+  --encre: #151515;
+  --mer: #0c3b52;
+  --police: "Archivo", Arial, sans-serif;
+  --bord: clamp(14px, 2.4vw, 32px);
+  --marge: calc(var(--bord) + 76px);
+  --colonne: clamp(19rem, 34vw, 31rem);
+  --haut: calc(100dvh - 230px);
+  --verre: rgba(255, 255, 255, .84);
+  --hb: 54px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: #0b1014; color: var(--encre); font: 400 1rem/1.55 var(--police); overflow: hidden; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+p, figure, dl, dd { margin: 0; }
+h1, h2 { font-family: var(--police); font-weight: 600; font-stretch: 85%; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px var(--mer); }
+.vitre { background: var(--verre); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); box-shadow: 0 6px 24px -10px rgba(0, 0, 0, .35); }
+
+.barre { position: fixed; top: 0; left: 0; right: 0; z-index: 10; height: var(--hb); background: var(--mer); color: #fff; display: flex; align-items: center; gap: 8px 30px; padding: 0 var(--bord); font-stretch: 90%; }
+.barre .nom { font-weight: 700; text-decoration: none; margin-right: auto; }
+.barre nav { display: flex; flex-wrap: wrap; gap: 2px 22px; }
+.barre nav a { text-decoration: none; font-weight: 500; padding-block: 2px; background: linear-gradient(#fff, #fff) no-repeat 0 100% / 0 1px; transition: background-size .25s; }
+.barre nav a:hover, .barre nav a[aria-current="true"] { background-size: 100% 1px; }
+.pied { position: fixed; left: 0; right: 0; bottom: 16px; z-index: 10; display: grid; grid-template-columns: 1fr; align-items: center; gap: 12px; padding: 0 var(--bord); pointer-events: none; }
+.pied > * { pointer-events: auto; }
+.progression { justify-self: start; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 999px; font-variant-numeric: tabular-nums; font-weight: 600; font-size: .9rem; }
+.piste { position: relative; width: 96px; height: 3px; border-radius: 3px; background: rgba(21, 21, 21, .16); overflow: hidden; }
+.piste i { position: absolute; inset: 0 auto 0 0; width: var(--p, 14%); background: var(--encre); border-radius: 3px; transition: width .4s; }
+.fleche { position: fixed; top: calc(50% + var(--hb) / 2); z-index: 10; width: 58px; height: 58px; margin-top: -29px; display: grid; place-items: center; border-radius: 50%; border: 0; color: var(--encre); cursor: pointer; transition: background .2s, color .2s, opacity .25s, transform .2s; }
+.fleche:hover { background: var(--mer); color: #fff; }
+.fleche:active { transform: scale(.94); }
+.fleche.g { left: var(--bord); } .fleche.d { right: var(--bord); }
+.fleche:disabled { opacity: 0; pointer-events: none; }
+
+.rail { position: fixed; inset: var(--hb) 0 0 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.diapo { flex: 0 0 100%; height: 100%; position: relative; overflow-x: hidden; overflow-y: auto; scroll-snap-align: start; scroll-snap-stop: always; background: var(--fond-diapo, #fff); }
+.diapo.sombre { color: #fff; }
+.fond { position: absolute; inset: 0; z-index: 0; }
+.fond > video, .fond > img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.voile { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.cadre { position: relative; z-index: 2; min-height: 100%; display: grid; grid-template-columns: minmax(0, var(--colonne)) minmax(0, 1fr); gap: clamp(24px, 3.6vw, 80px); align-items: center; padding: 36px var(--marge) 104px; pointer-events: none; }
+.cadre > * { pointer-events: auto; }
+.media { min-width: 0; display: grid; justify-items: center; align-content: center; }
+
+.genre { display: flex; align-items: baseline; gap: 12px; font-weight: 500; font-stretch: 90%; font-size: .95rem; margin-bottom: 12px; opacity: .8; }
+.genre .num { font-weight: 700; font-variant-numeric: tabular-nums; }
+h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); line-height: 1.02; }
+h2 .suite { display: inline-block; text-wrap: balance; }
+h2:has(.suite) { font-size: clamp(1.35rem, 2.75vw, 2.5rem); }
+.chapo { margin-top: 14px; font-size: clamp(1rem, 1.1vw, 1.2rem); line-height: 1.5; max-width: 46ch; }
+dl.points { margin-top: 18px; display: grid; gap: 10px; max-width: 50ch; }
+dl.points dt { font-size: .88rem; font-weight: 650; color: var(--mer); }
+.sombre dl.points dt { color: #9cc7dc; }
+dl.points dd { margin-top: 1px; font-size: clamp(.92rem, .95vw, 1.04rem); line-height: 1.45; }
+dl.points dd + dd { margin-top: .55em; }
+dl.points dd a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.legende { position: absolute; z-index: 3; right: var(--marge); bottom: 84px; max-width: min(36rem, 36vw); text-align: right; font-size: .84rem; opacity: .78; }
+.i2 .texte { padding: 22px 26px 24px; border-radius: 20px; background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 18px 50px -24px rgba(0, 0, 0, .45); }
+.i2 .sombre .texte { background: rgba(10, 16, 20, .55); }
+
+.ouverture { --fond-diapo: #0b1014; }
+.ouverture .voile { background: linear-gradient(0deg, rgba(4, 8, 11, .78) 0%, rgba(4, 8, 11, .25) 45%, rgba(4, 8, 11, 0) 70%), linear-gradient(90deg, rgba(4, 8, 11, .45) 0%, rgba(4, 8, 11, 0) 55%); }
+.ouverture .cadre { grid-template-columns: minmax(0, 1fr); align-items: end; padding-bottom: 116px; }
+.ouverture h1 { font-size: clamp(2.6rem, 5.4vw, 6rem); line-height: .94; color: #fff; }
+.ouverture .tete p.auteur { margin: 0 0 16px; max-width: none; font-size: clamp(.95rem, 1.1vw, 1.12rem); font-weight: 500; line-height: 1.35; color: rgba(255, 255, 255, .88); }
+.ouverture .tete p:not(.auteur) { margin-top: 18px; font-size: clamp(1.08rem, 1.45vw, 1.4rem); line-height: 1.45; max-width: 42ch; color: rgba(255, 255, 255, .9); }
+.i2 .ouverture .tete { justify-self: start; padding: 30px 34px; border-radius: 22px; background: rgba(10, 16, 20, .45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+
+.carte { --fond-diapo: #fbfbfb; }
+.carte video { width: auto; height: auto; max-width: 100%; max-height: var(--haut); border-radius: 16px; box-shadow: 0 30px 70px -30px rgba(12, 59, 82, .5); }
+
+.lidar { --fond-diapo: #ffffff; }
+.lidar video { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 150px); }
+
+.vues { --ratio: 16 / 9; display: grid; justify-items: center; gap: 12px; width: 100%; }
+.vues:not([data-vue="0"]) { --ratio: 1800 / 1905; }
+.ecran-vues { position: relative; width: min(100%, calc((var(--haut) - 90px) * (var(--ratio)))); aspect-ratio: var(--ratio); }
+.legende-vue { margin: 0; max-width: 76ch; text-align: center; font-size: .84rem; opacity: .78; }
+.legende-tel { display: none; }
+.ecran-vues > .vue { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+.ecran-vues > video.vue { object-fit: contain; }
+.ecran-vues > .vue[hidden] { display: none; }
+.vues .agrandir { background: #fff; border-radius: 4px; box-shadow: 0 24px 60px -34px rgba(12, 59, 82, .55); }
+.vues .agrandir img { width: 100%; height: 100%; object-fit: contain; }
+.onglets { display: inline-flex; flex-wrap: wrap; justify-content: center; padding: 3px; border-radius: 999px; background: rgba(12, 59, 82, .09); }
+.onglets button { border: 0; border-radius: 999px; padding: 7px 14px; background: none; color: var(--encre); font: 600 .8rem/1 var(--police); cursor: pointer; opacity: .72; }
+.onglets button[aria-pressed="true"] { background: #fff; opacity: 1; box-shadow: 0 2px 8px -3px rgba(0, 0, 0, .25); }
+
+.foret { --fond-diapo: #11170f; }
+.foret .voile { background: linear-gradient(90deg, rgba(4, 8, 6, .72) 0%, rgba(4, 8, 6, .35) 32%, rgba(4, 8, 6, 0) 55%); }
+.i2 .foret .voile { background: none; }
+.foret .comparer { position: absolute; inset: 0; border-radius: 0; box-shadow: none; }
+.foret .comparer img, .foret .comparer .dessus img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.foret .comparer .cote { top: 16px; z-index: 2; }
+.foret .fond { z-index: auto; }
+.foret .comparer .cote, .foret .comparer .trait { z-index: 4; }
+.foret .comparer .cote.g { left: var(--marge); } .foret .comparer .cote.d { right: var(--marge); }
+
+.paysage { --fond-diapo: #0d1317; }
+.paysage .cadre { padding-bottom: 84px; }
+.publication { margin-top: 10px; display: inline-flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+.publication img { width: 103px; height: 103px; padding: 8px; border-radius: 8px; background: #fff; flex: none; }
+.publication .pub-titre { display: block; font-weight: 650; font-size: .95rem; }
+.publication .pub-lien { display: block; margin-top: 3px; font-size: .86rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tour { display: grid; justify-items: center; gap: 12px; width: 100%; }
+.ecran-tour { position: relative; width: min(100%, calc((var(--haut) - 72px) * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #1b242a; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .65); }
+.ecran-tour.tire { cursor: grabbing; }
+.ecran-tour .bande { position: absolute; inset: 0; background-repeat: repeat-x; background-size: auto 100%; }
+.ecran-tour video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; cursor: auto; }
+.ecran-tour [hidden] { display: none; }
+.ecran-tour .indice { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(10, 16, 20, .62); color: #fff; font-size: .8rem; font-weight: 600; white-space: nowrap; pointer-events: none; transition: opacity .5s; }
+.ecran-tour.touche .indice, .ecran-tour.en-survol .indice { opacity: 0; }
+.paysage .onglets { background: rgba(255, 255, 255, .12); }
+
+.paysage .media .publication { margin-top: 10px; }
+@media (min-width: 901px) {
+  .paysage .texte .publication { display: none; }
+  .paysage .media { container-type: inline-size; }
+  .paysage .tour { width: min(100%, calc((var(--haut) - 72px) * 16 / 9)); }
+  .paysage .ecran-tour { width: 100%; }
+}
+@container (min-width: 560px) {
+  .paysage .tour { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto 1fr; column-gap: 20px; justify-items: start; align-items: start; }
+  .paysage .ecran-tour { grid-column: 1 / -1; }
+  .paysage .onglets, .paysage .legende-vue { grid-column: 1; }
+  .paysage .legende-vue { text-align: left; }
+  .paysage .tour .publication { grid-column: 2; grid-row: 2 / span 3; justify-self: end; margin-top: 10px; flex-direction: row-reverse; text-align: right; }
+}
+@media (max-width: 900px) { .paysage .media .publication { display: none; } }
+.paysage .onglets button { color: #fff; }
+.paysage .onglets button[aria-pressed="true"] { background: #fff; color: var(--encre); }
+
+.gravures { --fond-diapo: #101417; }
+.statue { display: grid; grid-template-columns: minmax(0, 0.607fr) minmax(0, 0.584fr); gap: clamp(12px, 1.4vw, 24px); align-items: start; width: 100%; max-width: calc((var(--haut) - 24px) * 1.191 + 24px); }
+
+.gravures { --h-gr: min(calc(var(--haut) - 64px), calc((100vw - 2 * var(--marge) - 7.2vw - 20rem) / 1.107)); }
+.gravures .cadre { grid-template-columns: auto minmax(0, var(--colonne)) auto; }
+.panneau { margin: 0; display: grid; justify-items: center; gap: 10px; }
+.panneau .ecran-panneau { position: relative; height: var(--h-gr); aspect-ratio: 900 / 1482; border-radius: 12px; overflow: hidden; background: #000; }
+.panneau .vue-p { position: absolute; inset: 0; }
+.panneau .vue-p[hidden] { display: none; }
+.panneau .comparer > img, .panneau .comparer .dessus img { width: 100%; height: 100%; object-fit: cover; }
+.panneau .agrandir { background: #fff; }
+.panneau .agrandir img { width: 100%; height: 100%; object-fit: contain; }
+.panneau figcaption { font-size: .8rem; opacity: .75; text-align: center; }
+.visio { margin: 0; display: grid; justify-items: center; gap: 10px; }
+.visio .ecran { position: relative; height: var(--h-gr, calc(var(--haut) - 64px)); aspect-ratio: 1 / 2; border-radius: 12px; overflow: hidden; background: #000; }
+.visio iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.visio iframe[hidden] { display: none; }
+.visio .attente { position: absolute; inset: auto 0 45% 0; margin: 0; text-align: center; font-size: .82rem; color: rgba(255, 255, 255, .6); pointer-events: none; }
+.visio .bascule, .panneau .bascule, .bascule-tel { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .12); }
+.visio .bascule button, .panneau .bascule button, .bascule-tel button { border: 0; border-radius: 999px; padding: 6px 14px; background: none; color: #fff; font: 600 .8rem/1 var(--police); cursor: pointer; }
+.visio .bascule button[aria-pressed="true"], .panneau .bascule button[aria-pressed="true"], .bascule-tel button[aria-pressed="true"] { background: #fff; color: var(--encre); }
+.visio figcaption { font-size: .8rem; opacity: .75; }
+.bascule-tel { display: none; }
+
+.statue .comparer { container-type: inline-size; }
+@container (max-width: 220px) { .statue .comparer .cote { display: none; } }
+.statue figure { min-width: 0; }
+.statue figcaption { margin-top: 8px; font-size: .8rem; opacity: .75; }
+.statue .blanc, .statue .agrandir, .statue .comparer { border-radius: 10px; overflow: hidden; }
+.blanc { background: #fff; }
+.agrandir { display: block; width: 100%; padding: 0; border: 0; background: #fff; cursor: zoom-in; }
+
+.suivi { --fond-diapo: #000; }
+.suivi .image { width: auto; max-width: min(100%, 1341px); max-height: var(--haut); }
+
+.mobilier { --fond-diapo: #ffffff; }
+.mobilier .media { gap: 14px; }
+.mobilier figure { display: grid; justify-items: center; min-width: 0; }
+.mobilier .comparer { background: #fff; width: min(100%, calc(var(--haut) * 0.6 * 2.105)); }
+.mobilier .replique img { width: auto; max-width: 100%; max-height: calc(var(--haut) * 0.25); }
+.mobilier figcaption { margin-top: 6px; font-size: .82rem; opacity: .75; text-align: center; }
+
+.mobilier .comparer .cote { padding: 4px 12px; border-radius: 999px; background: #fff; border: 1px solid rgba(21, 21, 21, .2); color: var(--encre); font-size: .8rem; text-shadow: none; }
+
+.contact .voile { background: rgba(4, 8, 11, .62); }
+.contact .cadre { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 22px; }
+.contact h2 { font-size: clamp(2.6rem, 6vw, 5.6rem); }
+.contact .mel { font-size: clamp(1.15rem, 1.8vw, 1.6rem); font-weight: 500; }
+.contact .liens { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: clamp(1rem, 1.2vw, 1.15rem); font-weight: 500; }
+.contact .liens a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.contact .credits { margin-top: 5vh; font-size: .86rem; opacity: .7; max-width: 60ch; }
+.contact .liens.projet { margin-top: 1.4em; }
+
+.comparer { position: relative; overflow: hidden; background: #000; --pos: 50%; user-select: none; touch-action: pan-y; }
+.comparer img { width: 100%; }
+.comparer .dessus { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.comparer .dessus img { height: 100%; object-fit: cover; }
+.comparer .trait { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); pointer-events: none; }
+.comparer .trait::after { content: "\2194"; position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--mer); font: 600 1.15rem/1 var(--police); box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+.comparer input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+
+.comparer .cote { position: absolute; top: 12px; color: #fff; font-size: .88rem; font-weight: 600; line-height: 1.2; text-shadow: 0 0 2px rgba(0, 0, 0, .9), 0 1px 6px rgba(0, 0, 0, .7); pointer-events: none; }
+.comparer .cote.g { left: 12px; } .comparer .cote.d { right: 12px; }
+
+.visionneuse { position: fixed; inset: 0; z-index: 40; background: rgba(8, 12, 16, .94); display: grid; place-items: center; padding: 3vmin; cursor: zoom-out; }
+.visionneuse img { max-width: 100%; max-height: 94vh; background: #fff; border-radius: 8px; }
+.visionneuse iframe { width: min(100%, 1200px); height: min(88vh, 900px); border: 0; border-radius: 8px; background: #000; cursor: auto; }
+.visionneuse .fermer { position: absolute; top: 14px; right: 14px; width: 50px; height: 50px; display: grid; place-items: center; border: 0; border-radius: 50%; color: var(--encre); cursor: pointer; transition: background .2s, color .2s; }
+.visionneuse .fermer:hover { background: var(--mer); color: #fff; }
+
+@media (min-width: 901px) and (max-height: 720px) {
+  .cadre { padding-top: 18px; padding-bottom: 76px; }
+  :root { --hb: 46px; }
+  .genre { margin-bottom: 6px; font-size: .86rem; }
+  h2 { font-size: clamp(1.5rem, 2.3vw, 2.2rem); }
+  h2:has(.suite) { font-size: clamp(1.35rem, 2.3vw, 2.2rem); }
+  .chapo { margin-top: 8px; font-size: .92rem; line-height: 1.4; }
+  dl.points { margin-top: 10px; gap: 6px; }
+  dl.points dt { font-size: .8rem; }
+  dl.points dd { font-size: .84rem; line-height: 1.36; }
+  .i2 .texte { padding: 16px 20px 18px; }
+  .legende { bottom: 66px; font-size: .76rem; }
+  .ouverture .cadre { padding-bottom: 84px; }
+  .paysage .cadre { padding-bottom: 54px; }
+  .publication { margin-top: 10px; gap: 12px; }
+  .publication img { width: 72px; height: 72px; padding: 7px; }
+  .pied { bottom: 10px; }
+  .progression { padding-block: 8px; }
+  :root { --haut: calc(100dvh - 170px); }
+}
+
+@media (min-width: 901px) and (max-width: 1080px) {
+  .barre { gap: 8px 18px; }
+  .barre nav { gap: 2px 13px; font-size: .86rem; }
+}
+
+@media (min-width: 901px) and (min-height: 721px) and (max-height: 840px) {
+  .paysage h2 { font-size: clamp(1.7rem, 2.5vw, 2.5rem); }
+  .paysage .chapo { margin-top: 10px; }
+  .paysage dl.points { margin-top: 12px; gap: 8px; }
+  .paysage dl.points > div:first-child { display: none; }
+  .publication img { width: 72px; height: 72px; padding: 7px; }
+}
+
+@media (min-width: 901px) and (max-height: 600px) {
+  .publication { margin-top: 4px; gap: 10px; }
+  .publication img { width: 70px; height: 70px; padding: 6px; border-radius: 6px; }
+  .paysage .chapo { margin-top: 6px; }
+  .paysage dl.points { margin-top: 6px; }
+  .paysage dl.points > div:first-child { display: none; }
+}
+
+@media (max-width: 900px) {
+  :root { --marge: 18px; --haut: 56vh; --hb: 88px; --hp: 64px; }
+  h2:has(.suite) { font-size: 1.6rem; }
+  .barre { display: grid; grid-template-rows: 46px 42px; align-items: center; gap: 0; padding: 0; }
+  .barre .nom { padding: 0 18px; margin: 0; font-size: 1.05rem; }
+  .barre nav { flex-wrap: nowrap; align-items: center; align-self: stretch; gap: 0 22px; padding: 0 30px 8px 18px; overflow-x: auto; white-space: nowrap; font-size: .92rem; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); }
+  .barre nav::-webkit-scrollbar { display: none; }
+  .barre nav a { flex: none; opacity: .78; }
+  .barre nav a[aria-current="true"] { opacity: 1; }
+  .rail { inset: var(--hb) 0 var(--hp) 0; }
+  .pied { bottom: 0; height: var(--hp); justify-items: center; padding: 0 18px; background: var(--mer); }
+  .progression.vitre { justify-self: center; padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }
+  .piste { background: rgba(255, 255, 255, .25); }
+  .piste i { background: #fff; }
+  .fleche { z-index: 11; top: auto; bottom: 8px; margin-top: 0; width: 48px; height: 48px; }
+  .fleche.vitre { background: rgba(255, 255, 255, .14); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }
+  .fleche:hover { background: rgba(255, 255, 255, .26); color: #fff; }
+  .fleche.g { left: 12px; } .fleche.d { right: 12px; }
+  .cadre { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start; gap: 22px; padding: 22px 18px 32px; }
+  .cadre .media { order: -1; }
+  .legende { position: static; max-width: none; text-align: left; padding: 0 18px 30px; }
+  .cadre { padding-bottom: 18px; }
+  .diapo:not(:has(> .legende)) > .cadre { padding-bottom: 34px; }
+  .ouverture .cadre, .contact .cadre { padding-bottom: 40px; }
+  .ouverture .legende { display: none; }
+  .legende-tel { display: block; margin-top: 12px; }
+  .carte > .legende, .suivi > .legende { display: none; }
+  .carte > .cadre, .suivi > .cadre { padding-bottom: 34px; }
+  .ouverture .cadre, .contact .cadre { min-height: 100%; align-content: end; }
+  .foret .fond { position: relative; height: 52vh; }
+  .foret .comparer .cote { top: 12px; max-width: calc(50% - 30px); }
+  .foret .comparer .cote.d { text-align: right; }
+  .foret .voile { display: none; }
+  .foret .cadre { min-height: auto; padding-top: 22px; }
+
+  .statue { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; max-width: none; }
+  .gravures .cadre { grid-template-columns: minmax(0, 1fr); }
+
+  .gravures { --h-gr: 52vh; }
+  .gravures .cadre { row-gap: 10px; }
+  .gravures .visio, .gravures .media, .gravures .panneau { display: contents; }
+  .gravures .texte { grid-row: 1; margin-bottom: 12px; }
+  .gravures .visio .ecran, .gravures .panneau .ecran-panneau { grid-row: 2; grid-column: 1; justify-self: center; }
+  .gravures .bascule-tel { display: inline-flex; grid-row: 3; grid-column: 1; justify-self: center; }
+  .gravures .visio figcaption, .gravures .panneau figcaption { grid-row: 4; grid-column: 1; justify-self: center; text-align: center; }
+  .gravures .visio .bascule, .gravures .panneau .bascule { display: none; }
+  .gravures[data-tel="panneau"] .visio .ecran, .gravures[data-tel="panneau"] .visio figcaption { display: none; }
+  .gravures:not([data-tel="panneau"]) .panneau .ecran-panneau, .gravures:not([data-tel="panneau"]) .panneau figcaption { display: none; }
+
+  .diapo.foret { --fond-diapo: #fff; color: var(--encre); }
+  .carte video, .lidar video, .suivi .image { max-height: none; }
+  .ecran-vues, .ecran-tour { width: 100%; }
+}
+
+@media (max-width: 900px) and (max-height: 520px) {
+  :root { --hb: 46px; --hp: 56px; }
+  .barre { grid-template-rows: 46px; }
+  .barre nav { display: none; }
+  .fleche { bottom: 5px; width: 46px; height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fleche, .barre nav a, .piste i { transition: none; }
+}
+</style>
+</head>
+<body class="i1">
+
+<header class="barre">
+  <a class="nom" href="#ouverture">Claire Casanova</a>
+  <nav aria-label="Sections">
+    <a href="#lidar">LiDAR</a>
+    <a href="#paysage">Paysage 3D</a>
+    <a href="#carte">SIG</a>
+    <a href="#gravures">Étude de microrelief</a>
+    <a href="#suivi">Problématique de conservation</a>
+    <a href="#mobilier">Étude de matériel</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<button type="button" class="fleche g vitre" id="prec" aria-label="Diapositive précédente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="fleche d vitre" id="suiv" aria-label="Diapositive suivante"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<main class="rail" id="rail">
+
+  <section class="diapo sombre ouverture" id="ouverture" data-rubrique="ouverture" aria-label="Présentation">
+    <div class="fond">
+      <video autoplay muted loop playsinline preload="metadata" width="1104" height="640" poster="images/ouverture-lever-soleil.jpg" aria-label="Lever de soleil en accéléré sur la mer, vu depuis un site reconstitué en 3D">
+        <source src="images/ouverture-lever-soleil.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="voile"></div>
+    <div class="cadre">
+      <div class="tete">
+        <p class="auteur">Claire Casanova, doctorante à l'Université de Corse (UMR CNRS 6240 LISA)</p>
+        <h1>Productions numériques<br>et créatives</h1>
+        <p>Déjà réalisées ou en cours de réalisation dans une optique d'étude et de valorisation du territoire.</p>
+      </div>
+    </div>
+    <p class="legende">Lever du soleil au solstice d'été depuis Tesoru (Cap Corse), restitution 3D sous Unity d'après le LiDAR de l'IGN.</p>
+  </section>
+
+  <section class="diapo lidar" id="lidar" data-rubrique="lidar" aria-label="Relevé LiDAR">
+    <div class="cadre">
+      <div class="texte">
+        <p class="genre"><span class="num">01</span>LiDAR</p>
+        <h2>Exploiter le LiDAR HD&nbsp;:<br><span class="suite">du nuage de points au relevé de terrain</span></h2>
+        <p class="chapo">Le LiDAR HD de l'IGN est un relevé laser fait depuis un avion. Une partie des impulsions traverse la végétation jusqu'au sol, en ne gardant qu'elles, on obtient le relief du sol nu.</p>
+        <dl class="points">
+          <div><dt>Objectif et réalisations</dt><dd>Utilisé comme un outil topographique il sert avant tout à repérer, avant les opérations de terrain des éléments de reliefs intéressants comme les terrasses, les murs et les chemins cachés par la végétation. Ces données fournissent également des informations de terrains précises pouvant servir à la conception de maquette ou de scène 3D.</dd><dd>Depuis ces données ou depuis d'autres types d'acquisitions numériques je suis en mesure de produire des relevés de terrain variés : bloc 3D animé ou imprimable, modèle numérique de terrain et plan de microrelief à l'échelle, fichiers GeoTIFF pour SIG ou plan topographique.</dd></div>
+        </dl>
+      </div>
+      <div class="media">
+        <div class="vues" data-vue="0">
+          <div class="ecran-vues">
+            <video class="vue" muted loop playsinline preload="metadata" width="1280" height="720" poster="images/lidar-bloc-3d-blanc.jpg" aria-label="Bloc en trois dimensions du terrain autour du site, qui tourne sur lui-même : d'abord habillé de la photographie aérienne, puis en sol nu coloré par altitude, puis en microrelief où ressortent terrasses, murs et chemins">
+              <source src="images/lidar-bloc-3d-blanc.mp4" type="video/mp4">
+            </video>
+            <button class="vue agrandir" type="button" data-grand="images/lidar-mnt.jpg" hidden><img src="images/lidar-mnt.jpg" loading="lazy" width="1800" height="1905" alt="Modèle numérique de terrain de Tesoru (Brando), nord en haut : relief estompé et coloré selon l'altitude, du gris des hauteurs au vert du rivage, courbes tous les 10 m, maîtresses tous les 50 m, mer en bleu, échelle de 200 m"></button>
+            <button class="vue agrandir" type="button" data-grand="images/lidar-plan-microrelief.jpg" hidden><img src="images/lidar-plan-microrelief.jpg" loading="lazy" width="1800" height="1905" alt="Plan du microrelief de Tesoru (Brando) en RRIM : les crêtes et les murs en rouge, les creux en bleu, les pentes raides assombries ; terrasses, murs et chemins y ressortent"></button>
+          </div>
+          <div class="onglets" role="group" aria-label="Vue du terrain">
+            <button type="button" aria-pressed="true" data-legende="LiDAR HD de l'IGN sur 1 km² autour de Tesoru (Brando), un point de relief tous les 50 cm. Le même bloc de terrain : photographie aérienne de l'IGN, sol nu coloré selon l'altitude, puis microrelief.">Bloc 3D</button><button type="button" aria-pressed="false" data-legende="Modèle numérique de terrain : relief estompé et coloré selon l'altitude, courbes tous les 10 m. Cliquer pour agrandir.">MNT</button><button type="button" aria-pressed="false" data-legende="Plan du microrelief en RRIM : les crêtes et les murs en rouge, les creux en bleu, les pentes raides assombries. Cliquer pour agrandir.">Microrelief</button>
+          </div>
+          <p class="legende-vue">LiDAR HD de l'IGN sur 1 km² autour de Tesoru (Brando), un point de relief tous les 50 cm. Le même bloc de terrain : photographie aérienne de l'IGN, sol nu coloré selon l'altitude, puis microrelief.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapo sombre foret" id="foret" data-rubrique="lidar" aria-label="Relevé LiDAR, sous le couvert végétal">
+    <div class="fond">
+      <div class="comparer">
+        <img src="images/lidar-apres-microrelief.jpg" width="1800" height="1125" alt="Le même versant en composite multi-calques : sous le couvert végétal apparaissent des centaines de terrasses, des chemins et des ruisseaux">
+        <div class="dessus"><img src="images/lidar-avant-photo.jpg" width="1800" height="1125" alt="Photographie aérienne d'un versant entièrement couvert de végétation"></div>
+        <div class="trait"></div>
+        <span class="cote g">Photographie aérienne de&nbsp;l'IGN</span><span class="cote d">Sous la végétation</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Déplacer la limite entre la photographie aérienne et le rendu du microrelief">
+      </div>
+    </div>
+    <div class="voile"></div>
+    <div class="cadre">
+      <div class="texte">
+        <p class="genre"><span class="num">01</span>LiDAR</p>
+        <p class="chapo">Sur ce versant boisé de la commune de Cambia, la photographie aérienne ne montre que les arbres. Le relief tiré du LiDAR fait apparaître les terrasses, les chemins et les ruisseaux qu'ils recouvrent. En y appliquant différents traitements numériques on met en avant les microreliefs de terrain</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapo sombre paysage" id="paysage" data-rubrique="paysage" aria-label="Environnement 3D interactif">
+    <div class="cadre">
+      <div class="texte">
+        <p class="genre"><span class="num">02</span>Paysage 3D</p>
+        <h2>Concevoir une restitution 3D&nbsp;:<br><span class="suite">replacer un site archéologique dans son paysage</span></h2>
+        <p class="chapo">Restitution sous Unity du paysage autour des sites archéologiques de Monte Grossu I et II (Haute-Corse) réalisée à partir du LiDAR HD et des données de l'IGN ( sommets cols et cours d'eau). Les sites sont resitués dans le temps et dans leur contexte simulant l'alternance du jour et de la nuit pour une date et une heure choisies, les lieux calculés comme visibles sont nommés depuis la BD TOPO de l'IGN ( visibilité calculée sur le relief nu sans végétation). Travail réalisé dans le cadre de la campagne 2026 de fouilles programmées de Monte Grossu (Biguglia, Haute-Corse), menée par Angélique Nonza-Micaelli et Jean-Pierre Isacco (Université de Corse, UMR LISA).</p>
+        <a class="publication" href="https://doi.org/10.5281/zenodo.24782213" target="_blank" rel="noopener">
+          <img src="images/qr-zenodo-monte-grossu.svg" width="29" height="29" alt="QR code de la publication sur Zenodo">
+          <span><span class="pub-titre">Publication sur Zenodo</span><span class="pub-lien">doi.org/10.5281/zenodo.24782213</span></span>
+        </a>
+      </div>
+      <div class="media">
+        <div class="tour">
+          <div class="ecran-tour" tabindex="0" role="img" aria-label="Vue à 360 degrés depuis le sommet de Monte Grossu I : faire glisser, ou flèches du clavier, pour tourner le regard">
+            <div class="bande"></div>
+            <video class="survol" muted loop playsinline preload="none" width="1280" height="720" poster="images/paysage-monte-grossu-survol.jpg" hidden aria-label="Survol en cercle de Monte Grossu I et de l'emplacement de la fouille, à 500 m du site et 200 m au-dessus du sol">
+              <source src="images/paysage-monte-grossu-survol.mp4" type="video/mp4">
+            </video>
+            <p class="indice"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Faire glisser pour regarder autour</p>
+          </div>
+          <div class="onglets" role="group" aria-label="Point de vue">
+            <button type="button" aria-pressed="true" data-image="images/paysage-monte-grossu-sommet.jpg" data-largeur="6355" data-hauteur="1074" data-cap="15" data-nom="Vue à 360 degrés depuis le sommet de Monte Grossu I" data-legende="Tour d'horizon depuis le sommet de Monte Grossu I, le 21 juin à 7&nbsp;h&nbsp;02.">Sommet</button><button type="button" aria-pressed="false" data-survol="1" data-legende="Survol en cercle de Monte Grossu I et de la fouille, à 500 m du site et 200 m au-dessus du sol.">Survol</button>
+          </div>
+          <p class="legende-vue">Tour d'horizon depuis le sommet de Monte Grossu I, le 21 juin à 7&nbsp;h&nbsp;02.</p>
+          <a class="publication" href="https://doi.org/10.5281/zenodo.24782213" target="_blank" rel="noopener">
+            <img src="images/qr-zenodo-monte-grossu.svg" width="29" height="29" alt="QR code de la publication sur Zenodo">
+            <span><span class="pub-titre">Publication sur Zenodo</span><span class="pub-lien">doi.org/10.5281/zenodo.24782213</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapo carte" id="carte" data-rubrique="carte" aria-label="Carte collaborative">
+    <div class="cadre">
+      <div class="texte">
+        <p class="genre"><span class="num">03</span>SIG</p>
+        <h2>Créer un outil de travail partagé&nbsp;:<br><span class="suite">une carte collaborative du territoire</span></h2>
+        <p class="chapo">Application web en développement qui permet de réunir, pour chaque lieu-dit, sa position, ses parcelles, les cartes anciennes, le relief et de nombreuses informations sur son environnement proche, de la géologie au patrimoine. C'est à la fois une carte d'étude et un document de travail collaboratif que chacun peut enrichir de note de correction ou de photo sur le terrain. Installable également sur téléphone, avec recherche de lieux, position GPS, photos et ajouts collaboratifs.</p>
+      </div>
+      <div class="media">
+        <video muted loop playsinline preload="metadata" width="1440" height="856" poster="images/carte-demonstration.jpg" aria-label="Les points des opérations archéologiques sur la carte et la fiche de l'une d'elles, puis la recherche d'un lieu-dit : sa fiche et son emprise sur le cadastre napoléonien, le cadastre actuel et la feuille originale">
+          <source src="images/carte-demonstration.mp4" type="video/mp4">
+        </video>
+        <p class="legende-vue legende-tel">Points marqués sur la carte et fiche de point associée, puis recherche d'un lieu-dit et son emprise sur le cadastre napoléonien et le cadastre actuel.</p>
+      </div>
+    </div>
+    <p class="legende">Points marqués sur la carte et fiche de point associée, puis recherche d'un lieu-dit et son emprise sur le cadastre napoléonien et le cadastre actuel.</p>
+  </section>
+
+  <section class="diapo sombre gravures" id="gravures" data-tel="panneau" data-rubrique="gravures" aria-label="Étude du microrelief et épigraphie">
+    <div class="cadre">
+      <figure class="visio" data-modele="5e565d5b78974862a5dd838ab24c2969" data-camera="-3.42,44.7,0.88,-1.02,8.0,-6.10" data-rti="rti.html">
+        <div class="ecran">
+          <iframe class="vue-modele" title="Modèle 3D photoréaliste de la statue-menhir de Santa Maria : faire glisser pour tourner" allow="autoplay; fullscreen; xr-spatial-tracking"></iframe>
+          <iframe class="vue-rti" title="RTI virtuelle de la statue-menhir de Santa Maria : faire glisser pour déplacer la lumière" allow="fullscreen" hidden></iframe>
+          <p class="attente">Chargement du modèle 3D</p>
+        </div>
+        <div class="bascule" role="group" aria-label="Affichage de la statue">
+          <button type="button" data-vue="modele" aria-pressed="true">Modèle 3D</button><button type="button" data-vue="rti" aria-pressed="false">RTI</button>
+        </div>
+        <figcaption>Faire glisser pour tourner.</figcaption>
+      </figure>
+      <div class="texte">
+        <p class="genre"><span class="num">04</span>Étude de microrelief</p>
+        <h2>Analyser une surface gravée&nbsp;:<br><span class="suite">du modèle 3D au&nbsp;tracé de l'inscription</span></h2>
+        <p class="chapo">Sur la statue-menhir de Santa Maria, l'inscription gravée se devine à peine à l'œil nu. Reconstruite en 3D, la pierre peut être éclairée et mesurée sans être touchée,  les lettres peuvent alors être mises en avant et découvertes grâce au relief.</p>
+        <dl class="points">
+          <div><dt>Réalisations</dt><dd><a href="https://sketchfab.com/3d-models/statue-menhir-de-santa-maria-cambia-5e565d5b78974862a5dd838ab24c2969" target="_blank" rel="noopener">Modèle 3D</a>, <a href="https://clairecasanova-rgb.github.io/Santa-Maria-RTI/" target="_blank" rel="noopener">RTI virtuelle</a> (la lumière se déplace sur la pierre), tracé vectorisé de l'inscription.</dd></div>
+        </dl>
+      </div>
+      <div class="media">
+        <figure class="panneau">
+          <div class="ecran-panneau">
+            <div class="comparer vue-p">
+              <img src="images/statue-relief.jpg" width="900" height="1482" alt="La même face en composite multi-calques : le relief en orangé, les creux gravés en bleu sombre ; les lignes de caractères ressortent nettement">
+              <div class="dessus"><img src="images/statue-photo.jpg" width="900" height="1482" alt="Face inscrite de la statue-menhir avec sa seule texture photographique, sans traitement : l'inscription est presque invisible"></div>
+              <div class="trait"></div>
+              <input type="range" min="0" max="100" value="50" aria-label="Déplacer la limite entre la photographie et le composite multi-calques">
+            </div>
+            <button class="agrandir vue-p" type="button" data-grand="images/statue-trace.jpg" hidden><img src="images/statue-trace.jpg" loading="lazy" width="937" height="1604" alt="Tracé au trait noir des cinq lignes de l'inscription, extrait du relief"></button>
+          </div>
+          <div class="bascule" role="group" aria-label="Affichage de l'inscription">
+            <button type="button" aria-pressed="true" data-legende="Passer de la texture photoréaliste au relief.">Relief</button><button type="button" aria-pressed="false" data-legende="Vectorisation de l'inscription.">Tracé</button>
+          </div>
+          <figcaption>Passer de la texture photoréaliste au relief.</figcaption>
+        </figure>
+      </div>
+      <div class="bascule bascule-tel" role="group" aria-label="Affichage de la statue">
+        <button type="button" data-cible=".visio [data-vue=modele]" aria-pressed="false">Modèle 3D</button><button type="button" data-cible=".visio [data-vue=rti]" aria-pressed="false">RTI</button><button type="button" data-cible=".panneau .bascule button:first-child" aria-pressed="true">Relief</button><button type="button" data-cible=".panneau .bascule button:last-child" aria-pressed="false">Tracé</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapo sombre suivi" id="suivi" data-rubrique="suivi" aria-label="Étude comparative et suivi de dégradations">
+    <div class="cadre">
+      <div class="texte">
+        <p class="genre"><span class="num">05</span>Problématique de conservation</p>
+        <h2>Suivre l'état d'un&nbsp;monument en 3D&nbsp;:<br><span class="suite">l'érosion de&nbsp;la&nbsp;<span style="white-space: nowrap">statue-menhir</span> de&nbsp;la&nbsp;Nuvalella</span></h2>
+        <p class="chapo">La statue-menhir de la Nuvalella a été moulée à sa découverte dans les années 1990, elle est depuis exposée à l'air libre et soumise aux processus érosifs. En numérisant la pierre et son moulage puis en superposant les deux modèles on mesure ces évolutions</p>
+      </div>
+      <div class="media">
+        <img class="image" src="images/nuvalella-comparaison.jpg" width="1341" height="511" alt="Trois vues de profil de la statue couchée : en haut le modèle de 2021 avec sa texture, au milieu le modèle du moulage, en bas l'écart entre les deux en couleurs, du bleu au rouge">
+        <p class="legende-vue legende-tel">En haut la statue en 2021, au milieu son moulage, en bas l'écart entre les deux.</p>
+      </div>
+    </div>
+    <p class="legende">En haut la statue en 2021, au milieu son moulage, en bas l'écart entre les deux.</p>
+  </section>
+
+  <section class="diapo mobilier" id="mobilier" data-rubrique="mobilier" aria-label="Mobilier archéologique">
+    <div class="cadre">
+      <div class="texte">
+        <p class="genre"><span class="num">06</span>Étude de matériel</p>
+        <h2>Numériser étudier et imprimer du matériel archéologique</h2>
+        <p class="chapo">Étude de mobilier fragile par reconstruction et impression 3D. Le modèle, à l'échelle, sert à mesurer et à manipuler des objets souvent fragiles. L'étude de mobilier ici menée a permis de faire ressortir de fines stries de surface puis a mené à l'impression de réplique au relief accentué par rehaussement des stries de surface. Réplique à l'échelle 1 imprimée en 3D, les stries relevées gravées en creux de 0,3 mm pour une lecture au toucher et en lumière rasante.</p>
+      </div>
+      <div class="media">
+        <figure>
+          <div class="comparer">
+            <img src="images/bracelet2-stries.jpg" width="1600" height="760" alt="Le même bracelet, les stries de sa surface rehaussées en blanc">
+            <div class="dessus"><img src="images/bracelet2-texture.jpg" width="1600" height="760" alt="Modèle 3D texturé d'un bracelet sombre, ébréché sur un côté"></div>
+            <div class="trait"></div>
+            <span class="cote g">Texture</span><span class="cote d">Stries rehaussées</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Déplacer la limite entre la texture et les stries rehaussées">
+          </div>
+          <figcaption>Faire glisser la limite pour passer du modèle texturé aux stries rehaussées.</figcaption>
+        </figure>
+        <figure class="replique">
+          <img src="images/bracelet2-replique.jpg" width="1011" height="380" alt="Modèle prêt à imprimer du même bracelet, en gris, éclairé en lumière rasante : les stries y sont gravées en creux">
+          <figcaption>Le modèle prêt à imprimer, en lumière rasante.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="diapo sombre contact" id="contact" data-rubrique="contact" aria-label="Contact">
+    <div class="fond"><img src="images/ouverture-lever-soleil.jpg" width="1104" height="640" alt=""></div>
+    <div class="voile"></div>
+    <div class="cadre">
+      <h2>Contact</h2>
+      <a class="mel" href="mailto:claire.casanova26@gmail.com">claire.casanova26@gmail.com</a>
+      <p class="liens"><a href="https://cv.hal.science/claire-casanova" target="_blank" rel="noopener">CV HAL</a><a href="https://orcid.org/0009-0007-8243-8282" target="_blank" rel="noopener">ORCID</a></p>
+      <p class="liens projet"><a href="https://m3c.universita.corsica/archeostone" target="_blank" rel="noopener">Projet Archeostone3D sur la M3C</a></p>
+      <p class="credits">Projets modèles 3D et applications développés par Claire Casanova, doctorante. Travaux menés à l'Université de Corse (UMR CNRS 6240 LISA).</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="progression vitre"><span id="compteur" aria-live="polite">01 / 09</span><span class="piste"><i id="avance"></i></span></div>
+</footer>
+
+<script>{
+  const rail = document.getElementById("rail");
+  const diapos = [...rail.querySelectorAll(".diapo")];
+  const compteur = document.getElementById("compteur");
+  const avance = document.getElementById("avance");
+  const prec = document.getElementById("prec");
+  const suiv = document.getElementById("suiv");
+  const liens = [...document.querySelectorAll(".barre nav a")];
+  const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const deux = function (n) { return String(n).padStart(2, "0"); };
+  let courant = 0;
+
+  function aller(i, doux) {
+    i = Math.max(0, Math.min(diapos.length - 1, i));
+    rail.scrollTo({ left: diapos[i].offsetLeft, behavior: doux === false || calme ? "auto" : "smooth" });
+  }
+  function maj() {
+    courant = Math.max(0, Math.min(diapos.length - 1, Math.round(rail.scrollLeft / rail.clientWidth)));
+    compteur.textContent = deux(courant + 1) + " / " + deux(diapos.length);
+    avance.style.width = (100 * (courant + 1) / diapos.length) + "%";
+    prec.disabled = courant === 0;
+    suiv.disabled = courant === diapos.length - 1;
+    const rubrique = diapos[courant].dataset.rubrique;
+    liens.forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + rubrique ? "true" : "false"); });
+
+    const nav = document.querySelector(".barre nav"), actif = liens.find(function (a) { return a.getAttribute("aria-current") === "true"; });
+    if (nav && nav.scrollWidth > nav.clientWidth + 2) {
+      const cible = actif ? actif.offsetLeft - nav.offsetLeft - (nav.clientWidth - actif.offsetWidth) / 2 : 0;
+      nav.scrollTo({ left: Math.max(0, cible), behavior: calme ? "auto" : "smooth" });
+    }
+    const voulu = courant === 0 ? "" : "#" + diapos[courant].id;
+    if (voulu !== location.hash) history.replaceState(null, "", voulu || location.pathname + location.search);
+  }
+  let attente = 0;
+  rail.addEventListener("scroll", function () { cancelAnimationFrame(attente); attente = requestAnimationFrame(maj); }, { passive: true });
+  prec.addEventListener("click", function () { aller(courant - 1); });
+  suiv.addEventListener("click", function () { aller(courant + 1); });
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      const j = diapos.findIndex(function (d) { return "#" + d.id === a.getAttribute("href"); });
+      if (j < 0) return;
+      e.preventDefault(); aller(j);
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.target.closest("input, textarea, select, .ecran-tour") || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); aller(courant + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); aller(courant - 1); }
+    else if (e.key === "Home") { e.preventDefault(); aller(0); }
+    else if (e.key === "End") { e.preventDefault(); aller(diapos.length - 1); }
+  });
+
+  let verrou = false;
+  rail.addEventListener("wheel", function (e) {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const d = diapos[courant];
+    if (d.scrollHeight > d.clientHeight + 2) {
+      const enHaut = d.scrollTop <= 0, enBas = d.scrollTop + d.clientHeight >= d.scrollHeight - 2;
+      if ((e.deltaY > 0 && !enBas) || (e.deltaY < 0 && !enHaut)) return;
+    }
+    e.preventDefault();
+    if (verrou || Math.abs(e.deltaY) < 4) return;
+    verrou = true; aller(courant + (e.deltaY > 0 ? 1 : -1));
+    setTimeout(function () { verrou = false; }, 750);
+  }, { passive: false });
+
+  window.addEventListener("resize", function () { aller(courant, false); });
+  if (location.hash) { const j = diapos.findIndex(function (d) { return "#" + d.id === location.hash; }); if (j > 0) { rail.scrollLeft = diapos[j].offsetLeft; } }
+  maj();
+
+  const videos = [...document.querySelectorAll("video")];
+  if (calme) {
+    videos.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+  } else if ("IntersectionObserver" in window) {
+    const veille = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (en) {
+        if (en.isIntersecting) { const p = en.target.play(); if (p && p.catch) p.catch(function () { en.target.controls = true; }); }
+        else { en.target.pause(); }
+      });
+    }, { threshold: 0.5 });
+    videos.forEach(function (v) { veille.observe(v); });
+  }
+
+  document.querySelectorAll(".comparer").forEach(function (bloc) {
+    const curseur = bloc.querySelector("input");
+    curseur.addEventListener("input", function () { bloc.style.setProperty("--pos", curseur.value + "%"); });
+  });
+
+  document.querySelectorAll(".visio").forEach(function (visio) {
+    const modele = visio.querySelector(".vue-modele"), rti = visio.querySelector(".vue-rti");
+    const attente = visio.querySelector(".attente"), legende = visio.querySelector("figcaption");
+    let lance = false;
+    function lancer() {
+      if (lance) return; lance = true;
+      const script = document.createElement("script");
+      script.src = "https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js";
+      script.onload = function () {
+        new Sketchfab(modele).init(visio.dataset.modele, {
+          autostart: 1, camera: 0, ui_theme: "dark", dnt: 1,
+          success: function (api) {
+            api.start();
+            api.addEventListener("viewerready", function () {
+              attente.hidden = true;
+              if (visio.dataset.camera) {
+                const c = visio.dataset.camera.split(",").map(Number);
+                api.setCameraLookAt(c.slice(0, 3), c.slice(3, 6), 0);
+              }
+            });
+          },
+          error: function () { attente.textContent = "Le modèle 3D ne peut pas s'afficher ici."; }
+        });
+      };
+      document.head.appendChild(script);
+    }
+    const section = visio.closest(".diapo"), ecran = visio.querySelector(".ecran");
+    visio._lancer = lancer;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entrees, obs) {
+
+        if (entrees.some(function (en) { return en.isIntersecting; }) && ecran.offsetParent !== null) { lancer(); obs.disconnect(); }
+      }, { threshold: 0.2 }).observe(section);
+    } else { lancer(); }
+    visio.querySelectorAll(".bascule button").forEach(function (bouton) {
+      bouton.addEventListener("click", function () {
+        const versRti = bouton.dataset.vue === "rti";
+        if (versRti && !rti.src) rti.src = visio.dataset.rti;
+        rti.hidden = !versRti; modele.hidden = versRti;
+        attente.style.visibility = versRti ? "hidden" : "";
+        legende.textContent = versRti ? "Faire glisser pour éclairer." : "Faire glisser pour tourner.";
+        visio.querySelectorAll(".bascule button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === bouton)); });
+      });
+    });
+  });
+
+  document.querySelectorAll(".panneau").forEach(function (bloc) {
+    const vues = [...bloc.querySelectorAll(".vue-p")], boutons = [...bloc.querySelectorAll(".bascule button")];
+    const legende = bloc.querySelector("figcaption");
+    boutons.forEach(function (bouton, i) {
+      bouton.addEventListener("click", function () {
+        vues.forEach(function (v, j) { v.hidden = j !== i; });
+        boutons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === bouton)); });
+        legende.textContent = bouton.dataset.legende;
+      });
+    });
+  });
+
+  document.querySelectorAll(".bascule-tel").forEach(function (groupe) {
+    const section = groupe.closest(".diapo"), boutons = [...groupe.querySelectorAll("button")];
+    boutons.forEach(function (bouton) {
+      bouton.addEventListener("click", function () {
+        const cible = section.querySelector(bouton.dataset.cible);
+        if (!cible) return;
+        cible.click();
+        section.dataset.tel = cible.closest(".panneau") ? "panneau" : "visio";
+        const visio = section.querySelector(".visio");
+        if (section.dataset.tel === "visio" && visio && visio._lancer) visio._lancer();
+        boutons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === bouton)); });
+      });
+    });
+  });
+
+  document.querySelectorAll(".vues").forEach(function (bloc) {
+    const vues = [...bloc.querySelectorAll(".ecran-vues > .vue")];
+    const boutons = [...bloc.querySelectorAll(".onglets button")];
+    const legende = bloc.querySelector(".legende-vue");
+    boutons.forEach(function (bouton, i) {
+      bouton.addEventListener("click", function () {
+        bloc.dataset.vue = String(i);
+        vues.forEach(function (v, j) { v.hidden = j !== i; });
+        boutons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === bouton)); });
+        if (legende && bouton.dataset.legende) legende.textContent = bouton.dataset.legende;
+      });
+    });
+  });
+
+  document.querySelectorAll(".tour").forEach(function (bloc) {
+    const ecran = bloc.querySelector(".ecran-tour"), bande = bloc.querySelector(".bande"), video = bloc.querySelector("video");
+    const boutons = [...bloc.querySelectorAll(".onglets button")], legende = bloc.querySelector(".legende-vue");
+    let actif = boutons[0], x = 0, tire = null, elan = 0, avant = 0, visible = false, boucle = 0;
+    function largeur() { return ecran.clientHeight * Number(actif.dataset.largeur) / Number(actif.dataset.hauteur); }
+    function poser() { const l = largeur(); if (!l) return; x = ((x % l) + l) % l; bande.style.backgroundPosition = (-x).toFixed(1) + "px 0"; }
+    function cap(deg) { x = deg / 360 * largeur() - ecran.clientWidth / 2; poser(); }
+    function montrer(bouton) {
+      actif = bouton.dataset.survol ? actif : bouton;
+      const survol = !!bouton.dataset.survol;
+      ecran.classList.toggle("en-survol", survol);
+      bande.hidden = survol; video.hidden = !survol;
+      if (survol) { video.controls = calme; if (!calme) { const p = video.play(); if (p && p.catch) p.catch(function () { video.controls = true; }); } }
+      else {
+        video.pause();
+        bande.style.backgroundImage = 'url("' + bouton.dataset.image + '")';
+        ecran.setAttribute("aria-label", bouton.dataset.nom + " : faire glisser, ou flèches du clavier, pour tourner le regard");
+        elan = 0; cap(Number(bouton.dataset.cap));
+      }
+      boutons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === bouton)); });
+      if (legende && bouton.dataset.legende) legende.textContent = bouton.dataset.legende;
+    }
+    function image(t) {
+      boucle = visible ? requestAnimationFrame(image) : 0;
+      const dt = Math.min(64, t - (avant || t)); avant = t;
+      if (tire || !bande.style.backgroundImage || ecran.classList.contains("en-survol")) return;
+      if (!ecran.classList.contains("touche")) { if (!calme) x += dt * 0.014 * ecran.clientHeight / 400; }
+      else if (Math.abs(elan) > 0.005) { x += elan * dt; elan *= Math.pow(0.93, dt / 16); }
+      else return;
+      poser();
+    }
+    ecran.addEventListener("pointerdown", function (e) {
+      if (ecran.classList.contains("en-survol") || e.button > 0) return;
+      tire = { x0: e.clientX, xs: x, xp: e.clientX, tp: e.timeStamp }; elan = 0;
+      ecran.classList.add("tire", "touche"); ecran.setPointerCapture(e.pointerId);
+    });
+    ecran.addEventListener("pointermove", function (e) {
+      if (!tire) return;
+      x = tire.xs - (e.clientX - tire.x0); poser();
+      const dt = e.timeStamp - tire.tp; if (dt > 0) elan = 0.6 * elan + 0.4 * (-(e.clientX - tire.xp) / dt);
+      tire.xp = e.clientX; tire.tp = e.timeStamp;
+    });
+    function lacher() { if (!tire) return; tire = null; ecran.classList.remove("tire"); }
+    ecran.addEventListener("pointerup", lacher); ecran.addEventListener("pointercancel", lacher);
+    ecran.addEventListener("keydown", function (e) {
+      if (ecran.classList.contains("en-survol")) return;
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault(); ecran.classList.add("touche"); elan = 0;
+        x += (e.key === "ArrowRight" ? 1 : -1) * ecran.clientWidth / 12; poser();
+      }
+    });
+    boutons.forEach(function (b) { b.addEventListener("click", function () { montrer(b); }); });
+    window.addEventListener("resize", function () { poser(); });
+    const section = bloc.closest(".diapo");
+    function voir(oui) {
+      visible = oui;
+      if (oui && !bande.style.backgroundImage) montrer(boutons[0]);
+      if (oui && !boucle) boucle = requestAnimationFrame(image);
+      if (!oui && !video.hidden) video.pause();
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entrees) { voir(entrees.some(function (en) { return en.isIntersecting; })); }, { threshold: 0.3 }).observe(section);
+    } else { voir(true); }
+  });
+
+  document.querySelectorAll(".agrandir").forEach(function (bouton) {
+    bouton.addEventListener("click", function () {
+      const fond = document.createElement("div"); fond.className = "visionneuse"; fond.setAttribute("role", "dialog"); fond.setAttribute("aria-label", "Image agrandie");
+      if (bouton.dataset.modele) {
+        fond.setAttribute("aria-label", "Modèle 3D");
+        const cadre = document.createElement("iframe"); cadre.src = bouton.dataset.modele; cadre.title = "Modèle 3D de la statue-menhir de Santa Maria";
+        cadre.allow = "autoplay; fullscreen; xr-spatial-tracking"; cadre.allowFullscreen = true; fond.appendChild(cadre);
+        const croix = document.createElement("button"); croix.type = "button"; croix.className = "vitre fermer"; croix.setAttribute("aria-label", "Fermer");
+        croix.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'; fond.appendChild(croix);
+      } else {
+        const image = document.createElement("img"); image.src = bouton.dataset.grand; image.alt = bouton.querySelector("img").alt; fond.appendChild(image);
+      }
+      function fermer() { fond.remove(); document.removeEventListener("keydown", touche, true); bouton.focus(); }
+      function touche(e) { if (e.key === "Escape") { e.stopPropagation(); fermer(); } }
+      fond.addEventListener("click", fermer); document.addEventListener("keydown", touche, true); document.body.appendChild(fond);
+    });
+  });
+}
+</script>
+</body>
+</html>

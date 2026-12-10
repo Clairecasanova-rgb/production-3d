@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RTI virtuelle de la statue-menhir de Santa Maria</title>
+<link rel="stylesheet" href="https://clairecasanova-rgb.github.io/Santa-Maria-RTI/mobile/skin.css">
+<style>
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#openlime { position: relative; height: 100%; }
+#openlime > canvas { width: 100%; height: 100%; overflow: hidden; }
+.openlime-toolbar { display: none !important; }
+</style>
+</head>
+<body>
+<div id="openlime"></div>
+<script src="https://clairecasanova-rgb.github.io/Santa-Maria-RTI/mobile/openlime.min.js"></script>
+<script>
+var BASE = "https://clairecasanova-rgb.github.io/Santa-Maria-RTI/mobile/";
+var lime = new OpenLIME.Viewer("#openlime", { background: "black" });
+var CADRE = new OpenLIME.BoundingBox({ xLow: -432, yLow: -2420, xHigh: 448, yHigh: 2420 });
+lime.camera.fitCameraBox = function (dt) { this.fit(CADRE, dt); };
+var layer = new OpenLIME.Layer({ layout: "deepzoom", type: "rti", url: BASE + "info.json", normals: false });
+lime.canvas.addLayer("RTI", layer);
+OpenLIME.Skin.setUrl(BASE + "skin.svg");
+var ui = new OpenLIME.UIBasic(lime, { skin: BASE + "skin.svg", showLightDirections: true });
+ui.actions.light.active = true;
+ui.actions.layers.display = false;
+lime.camera.maxFixedZoom = 1;
+</script>
+</body>
+</html>
