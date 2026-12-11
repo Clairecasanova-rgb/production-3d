@@ -147,8 +147,15 @@ dl.points dd a { color: inherit; text-decoration: underline; text-decoration-thi
 .gravures { --fond-diapo: #101417; }
 .statue { display: grid; grid-template-columns: minmax(0, 0.607fr) minmax(0, 0.584fr); gap: clamp(12px, 1.4vw, 24px); align-items: start; width: 100%; max-width: calc((var(--haut) - 24px) * 1.191 + 24px); }
 
-.gravures { --h-gr: min(calc(var(--haut) - 64px), calc((100vw - 2 * var(--marge) - 7.2vw - 20rem) / 1.107)); }
-.gravures .cadre { grid-template-columns: auto minmax(0, var(--colonne)) auto; }
+.gravures { --h-gr: min(calc(var(--haut) - 64px), calc((100vw - 2 * var(--marge) - clamp(24px, 3.6vw, 80px) - var(--colonne)) / 0.607)); }
+.gravures .media { grid-template-rows: auto auto auto; row-gap: 10px; }
+.gravures .visio, .gravures .panneau { display: contents; }
+.gravures .visio .ecran, .gravures .panneau .ecran-panneau { grid-row: 1; grid-column: 1; }
+.gravures .bascule-tel { display: inline-flex; grid-row: 2; grid-column: 1; }
+.gravures .visio figcaption, .gravures .panneau figcaption { grid-row: 3; grid-column: 1; text-align: center; }
+.gravures .visio .bascule, .gravures .panneau .bascule { display: none; }
+.gravures[data-tel="panneau"] .visio .ecran, .gravures[data-tel="panneau"] .visio figcaption { display: none; }
+.gravures:not([data-tel="panneau"]) .panneau .ecran-panneau, .gravures:not([data-tel="panneau"]) .panneau figcaption { display: none; }
 .panneau { margin: 0; display: grid; justify-items: center; gap: 10px; }
 .panneau .ecran-panneau { position: relative; height: var(--h-gr); aspect-ratio: 900 / 1482; border-radius: 12px; overflow: hidden; background: #000; }
 .panneau .vue-p { position: absolute; inset: 0; }
@@ -166,7 +173,6 @@ dl.points dd a { color: inherit; text-decoration: underline; text-decoration-thi
 .visio .bascule button, .panneau .bascule button, .bascule-tel button { border: 0; border-radius: 999px; padding: 6px 14px; background: none; color: #fff; font: 600 .8rem/1 var(--police); cursor: pointer; }
 .visio .bascule button[aria-pressed="true"], .panneau .bascule button[aria-pressed="true"], .bascule-tel button[aria-pressed="true"] { background: #fff; color: var(--encre); }
 .visio figcaption { font-size: .8rem; opacity: .75; }
-.bascule-tel { display: none; }
 
 .statue .comparer { container-type: inline-size; }
 @container (max-width: 220px) { .statue .comparer .cote { display: none; } }
@@ -295,15 +301,7 @@ dl.points dd a { color: inherit; text-decoration: underline; text-decoration-thi
   .gravures .cadre { grid-template-columns: minmax(0, 1fr); }
 
   .gravures { --h-gr: 52vh; }
-  .gravures .cadre { row-gap: 10px; }
-  .gravures .visio, .gravures .media, .gravures .panneau { display: contents; }
-  .gravures .texte { grid-row: 1; margin-bottom: 12px; }
-  .gravures .visio .ecran, .gravures .panneau .ecran-panneau { grid-row: 2; grid-column: 1; justify-self: center; }
-  .gravures .bascule-tel { display: inline-flex; grid-row: 3; grid-column: 1; justify-self: center; }
-  .gravures .visio figcaption, .gravures .panneau figcaption { grid-row: 4; grid-column: 1; justify-self: center; text-align: center; }
-  .gravures .visio .bascule, .gravures .panneau .bascule { display: none; }
-  .gravures[data-tel="panneau"] .visio .ecran, .gravures[data-tel="panneau"] .visio figcaption { display: none; }
-  .gravures:not([data-tel="panneau"]) .panneau .ecran-panneau, .gravures:not([data-tel="panneau"]) .panneau figcaption { display: none; }
+  .gravures .cadre .media { order: 1; }
 
   .diapo.foret { --fond-diapo: #fff; color: var(--encre); }
   .carte video, .lidar video, .suivi .image { max-height: none; }
@@ -457,17 +455,6 @@ dl.points dd a { color: inherit; text-decoration: underline; text-decoration-thi
 
   <section class="diapo sombre gravures" id="gravures" data-tel="panneau" data-rubrique="gravures" aria-label="Étude du microrelief et épigraphie">
     <div class="cadre">
-      <figure class="visio" data-modele="5e565d5b78974862a5dd838ab24c2969" data-camera="-3.42,44.7,0.88,-1.02,8.0,-6.10" data-rti="rti.html">
-        <div class="ecran">
-          <iframe class="vue-modele" title="Modèle 3D photoréaliste de la statue-menhir de Santa Maria : faire glisser pour tourner" allow="autoplay; fullscreen; xr-spatial-tracking"></iframe>
-          <iframe class="vue-rti" title="RTI virtuelle de la statue-menhir de Santa Maria : faire glisser pour déplacer la lumière" allow="fullscreen" hidden></iframe>
-          <p class="attente">Chargement du modèle 3D</p>
-        </div>
-        <div class="bascule" role="group" aria-label="Affichage de la statue">
-          <button type="button" data-vue="modele" aria-pressed="true">Modèle 3D</button><button type="button" data-vue="rti" aria-pressed="false">RTI</button>
-        </div>
-        <figcaption>Faire glisser pour tourner.</figcaption>
-      </figure>
       <div class="texte">
         <p class="genre"><span class="num">04</span>Étude de microrelief</p>
         <h2>Analyser une surface gravée&nbsp;:<br><span class="suite">du modèle 3D au&nbsp;tracé de l'inscription</span></h2>
@@ -477,6 +464,17 @@ dl.points dd a { color: inherit; text-decoration: underline; text-decoration-thi
         </dl>
       </div>
       <div class="media">
+        <figure class="visio" data-modele="5e565d5b78974862a5dd838ab24c2969" data-camera="-3.42,44.7,0.88,-1.02,8.0,-6.10" data-rti="rti.html">
+          <div class="ecran">
+            <iframe class="vue-modele" title="Modèle 3D photoréaliste de la statue-menhir de Santa Maria : faire glisser pour tourner" allow="autoplay; fullscreen; xr-spatial-tracking"></iframe>
+            <iframe class="vue-rti" title="RTI virtuelle de la statue-menhir de Santa Maria : faire glisser pour déplacer la lumière" allow="fullscreen" hidden></iframe>
+            <p class="attente">Chargement du modèle 3D</p>
+          </div>
+          <div class="bascule" role="group" aria-label="Affichage de la statue">
+            <button type="button" data-vue="modele" aria-pressed="true">Modèle 3D</button><button type="button" data-vue="rti" aria-pressed="false">RTI</button>
+          </div>
+          <figcaption>Faire glisser pour tourner.</figcaption>
+        </figure>
         <figure class="panneau">
           <div class="ecran-panneau">
             <div class="comparer vue-p">
@@ -492,9 +490,9 @@ dl.points dd a { color: inherit; text-decoration: underline; text-decoration-thi
           </div>
           <figcaption>Passer de la texture photoréaliste au relief.</figcaption>
         </figure>
-      </div>
-      <div class="bascule bascule-tel" role="group" aria-label="Affichage de la statue">
-        <button type="button" data-cible=".visio [data-vue=modele]" aria-pressed="false">Modèle 3D</button><button type="button" data-cible=".visio [data-vue=rti]" aria-pressed="false">RTI</button><button type="button" data-cible=".panneau .bascule button:first-child" aria-pressed="true">Relief</button><button type="button" data-cible=".panneau .bascule button:last-child" aria-pressed="false">Tracé</button>
+        <div class="bascule bascule-tel" role="group" aria-label="Affichage de la statue">
+          <button type="button" data-cible=".visio [data-vue=modele]" aria-pressed="false">Modèle 3D</button><button type="button" data-cible=".visio [data-vue=rti]" aria-pressed="false">RTI</button><button type="button" data-cible=".panneau .bascule button:first-child" aria-pressed="true">Relief</button><button type="button" data-cible=".panneau .bascule button:last-child" aria-pressed="false">Tracé</button>
+        </div>
       </div>
     </div>
   </section>
